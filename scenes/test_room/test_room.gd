@@ -1,45 +1,45 @@
+@tool
 extends Node2D
-## Test room: walls, a few pillars for cover, a floor grid, and a small HUD.
-## Walls are built from rectangles in code so the room is easy to tweak here.
-## Real levels can later use a TileMapLayer instead.
+## Test room in 3/4 view (angled like Pokémon, not straight down).
+##
+## Everything is placed in the editor now:
+##   - The floor is drawn from `floor_rect` (later: a TileMapLayer).
+##   - Floor markings like the SafeZone sit directly under this node.
+##   - Everything that stands up (walls, shops, player, dummies, pallets,
+##     bullets) goes under `Objects`, which has Y-sort on: whatever is lower
+##     on screen is drawn in front.
+## See docs/CUSTOMIZING.md for how to add your own walls, shops and art.
 
-const ROOM := Rect2(-800, -500, 1600, 1000)
-const WALL := 40.0
-const GRID := 64.0
+@export var floor_rect := Rect2(-800, -500, 1600, 1000):
+	set(value):
+		floor_rect = value
+		queue_redraw()
+@export var floor_color := Color(0.11, 0.12, 0.16):
+	set(value):
+		floor_color = value
+		queue_redraw()
+@export var grid_size := 64.0
 
-const FLOOR_COLOR := Color(0.11, 0.12, 0.16)
 const GRID_COLOR := Color(1, 1, 1, 0.04)
-const WALL_COLOR := Color(0.28, 0.3, 0.38)
 
-var pillars: Array[Rect2] = [
-	Rect2(-140, -240, 80, 80),
-	Rect2(180, 160, 160, 50),
-	Rect2(-420, 200, 60, 180),
-	Rect2(460, -320, 70, 70),
-	Rect2(40, -60, 50, 50),
-]
-
-var _wall_rects: Array[Rect2] = []
 var _status: Label
+var _money: Label
+var _prompt: Label
 
-@onready var player: Player = $Player
+@onready var objects: Node2D = $Objects
+@onready var player: Player = $Objects/Player
 
 
 func _ready() -> void:
-	_wall_rects = [
-		Rect2(ROOM.position.x - WALL, ROOM.position.y - WALL, ROOM.size.x + WALL * 2.0, WALL), # top
-		Rect2(ROOM.position.x - WALL, ROOM.end.y, ROOM.size.x + WALL * 2.0, WALL), # bottom
-		Rect2(ROOM.position.x - WALL, ROOM.position.y, WALL, ROOM.size.y), # left
-		Rect2(ROOM.end.x, ROOM.position.y, WALL, ROOM.size.y), # right
-	]
-	_wall_rects.append_array(pillars)
-	for rect in _wall_rects:
-		_add_solid(rect)
+	if Engine.is_editor_hint():
+		return
 	_build_hud()
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("restart"):
+	if Engine.is_editor_hint():
+		return
+	if Input.is_action_just_pressed("restart") and not player.input_locked:
 		get_tree().reload_current_scene()
 		return
 	var lines: PackedStringArray = [
@@ -49,17 +49,16 @@ func _process(_delta: float) -> void:
 		"FPS: %d" % Engine.get_frames_per_second(),
 	]
 	_status.text = "\n".join(lines)
+	_money.text = "$%d" % player.money
+	if player.dragging:
+		_money.text += "   (dragging %s)" % player.dragging.call("get_goods_name")
 
-
-func _add_solid(rect: Rect2) -> void:
-	var body := StaticBody2D.new() # layer 1 = world
-	body.position = rect.get_center()
-	var shape := RectangleShape2D.new()
-	shape.size = rect.size
-	var collision := CollisionShape2D.new()
-	collision.shape = shape
-	body.add_child(collision)
-	add_child(body)
+	# "Press E" prompt, centered near the bottom of the screen.
+	_prompt.text = player.get_interact_prompt()
+	_prompt.visible = _prompt.text != ""
+	var screen := get_viewport().get_visible_rect().size
+	_prompt.position = Vector2(0, screen.y - 90.0)
+	_prompt.size.x = screen.x
 
 
 func _build_hud() -> void:
@@ -67,7 +66,7 @@ func _build_hud() -> void:
 	add_child(layer)
 
 	var controls := Label.new()
-	controls.text = "WASD move   ·   Mouse aim   ·   Left click shoot   ·   Space / right click dodge   ·   R restart"
+	controls.text = "WASD move   ·   Mouse aim   ·   Left click shoot   ·   Space / right click dodge   ·   E use / grab   ·   R restart"
 	controls.position = Vector2(16, 12)
 	controls.add_theme_color_override("font_color", Color(1, 1, 1, 0.7))
 	layer.add_child(controls)
@@ -77,18 +76,28 @@ func _build_hud() -> void:
 	_status.add_theme_color_override("font_color", Color(0.7, 0.9, 1.0, 0.85))
 	layer.add_child(_status)
 
+	_money = Label.new()
+	_money.position = Vector2(16, 142)
+	_money.add_theme_font_size_override("font_size", 26)
+	_money.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+	layer.add_child(_money)
+
+	_prompt = Label.new()
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 20)
+	_prompt.add_theme_color_override("font_color", Color.WHITE)
+	_prompt.add_theme_color_override("font_outline_color", Color.BLACK)
+	_prompt.add_theme_constant_override("outline_size", 6)
+	layer.add_child(_prompt)
+
 
 func _draw() -> void:
-	draw_rect(ROOM, FLOOR_COLOR)
-	var x := ROOM.position.x
-	while x <= ROOM.end.x:
-		draw_line(Vector2(x, ROOM.position.y), Vector2(x, ROOM.end.y), GRID_COLOR)
-		x += GRID
-	var y := ROOM.position.y
-	while y <= ROOM.end.y:
-		draw_line(Vector2(ROOM.position.x, y), Vector2(ROOM.end.x, y), GRID_COLOR)
-		y += GRID
-	for rect in _wall_rects:
-		draw_rect(Rect2(rect.position + Vector2(0, 6), rect.size), Color(0, 0, 0, 0.35)) # shadow
-		draw_rect(rect, WALL_COLOR)
-		draw_rect(rect, WALL_COLOR.lightened(0.15), false, 2.0)
+	draw_rect(floor_rect, floor_color)
+	var x := floor_rect.position.x
+	while x <= floor_rect.end.x:
+		draw_line(Vector2(x, floor_rect.position.y), Vector2(x, floor_rect.end.y), GRID_COLOR)
+		x += grid_size
+	var y := floor_rect.position.y
+	while y <= floor_rect.end.y:
+		draw_line(Vector2(floor_rect.position.x, y), Vector2(floor_rect.end.x, y), GRID_COLOR)
+		y += grid_size

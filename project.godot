@@ -23,7 +23,6 @@ InputSetup="*res://scripts/autoload/input_setup.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -40,6 +39,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 2d_physics/layer_1="world"
 2d_physics/layer_2="players"
 2d_physics/layer_3="targets"
+2d_physics/layer_4="items"
 
 [physics]
 
@@ -47,7 +47,6 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [rendering]
 
-environment/defaults/default_clear_color=Color(0.05, 0.055, 0.08, 1)
-
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+environment/defaults/default_clear_color=Color(0.05, 0.055, 0.08, 1)

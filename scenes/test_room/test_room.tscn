@@ -1,25 +1,79 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bng3s7h7a7r4y"]
 
-[ext_resource type="Script" path="res://scenes/test_room/test_room.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://bwgp31vsajylo" path="res://scenes/test_room/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/props/safe_zone.tscn" id="2_zone"]
 [ext_resource type="PackedScene" path="res://scenes/props/target_dummy.tscn" id="3_dummy"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/shop.tscn" id="5_shop"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_block.tscn" id="6_wall"]
 
-[node name="TestRoom" type="Node2D"]
+[node name="TestRoom" type="Node2D" unique_id=1723226033]
 script = ExtResource("1_room")
 
-[node name="SafeZone" parent="." instance=ExtResource("2_zone")]
-position = Vector2(-560, -330)
+[node name="SafeZone" parent="." unique_id=932793386 instance=ExtResource("2_zone")]
+position = Vector2(-340, -361)
 size = Vector2(380, 260)
 
-[node name="Dummy1" parent="." instance=ExtResource("3_dummy")]
-position = Vector2(320, -120)
+[node name="Objects" type="Node2D" parent="." unique_id=245279390]
+y_sort_enabled = true
 
-[node name="Dummy2" parent="." instance=ExtResource("3_dummy")]
+[node name="WallBack" parent="Objects" unique_id=1351652187 instance=ExtResource("6_wall")]
+position = Vector2(0, -520)
+size = Vector2(1680, 40)
+height = 96.0
+
+[node name="WallBlock" parent="Objects" unique_id=1726465522 instance=ExtResource("6_wall")]
+position = Vector2(-140, 56)
+size = Vector2(160, 60)
+
+[node name="WallFront" parent="Objects" unique_id=299998309 instance=ExtResource("6_wall")]
+position = Vector2(0, 520)
+size = Vector2(1680, 40)
+height = 20.0
+
+[node name="WallLeft" parent="Objects" unique_id=468688213 instance=ExtResource("6_wall")]
+position = Vector2(-820, 0)
+size = Vector2(40, 1000)
+
+[node name="WallRight" parent="Objects" unique_id=918835610 instance=ExtResource("6_wall")]
+position = Vector2(820, 0)
+size = Vector2(40, 1000)
+
+[node name="Pillar1" parent="Objects" unique_id=1467898534 instance=ExtResource("6_wall")]
+position = Vector2(220, -229)
+height = 72.0
+
+[node name="Pillar2" parent="Objects" unique_id=448225570 instance=ExtResource("6_wall")]
+position = Vector2(260, 180)
+size = Vector2(160, 40)
+height = 72.0
+
+[node name="Pillar3" parent="Objects" unique_id=1095545709 instance=ExtResource("6_wall")]
+position = Vector2(-378, 223)
+size = Vector2(60, 160)
+height = 72.0
+
+[node name="Pillar4" parent="Objects" unique_id=1557107609 instance=ExtResource("6_wall")]
+position = Vector2(495, -295)
+size = Vector2(70, 50)
+height = 72.0
+
+[node name="Pillar5" parent="Objects" unique_id=2135375798 instance=ExtResource("6_wall")]
+position = Vector2(65, -40)
+size = Vector2(50, 40)
+height = 72.0
+
+[node name="Shop" parent="Objects" unique_id=7226708 instance=ExtResource("5_shop")]
+position = Vector2(-509, -71)
+
+[node name="Dummy1" parent="Objects" unique_id=1540080496 instance=ExtResource("3_dummy")]
+position = Vector2(187, -52)
+
+[node name="Dummy2" parent="Objects" unique_id=609335264 instance=ExtResource("3_dummy")]
 position = Vector2(560, 60)
 
-[node name="Dummy3" parent="." instance=ExtResource("3_dummy")]
+[node name="Dummy3" parent="Objects" unique_id=1396292036 instance=ExtResource("3_dummy")]
 position = Vector2(-200, 330)
 
-[node name="Player" parent="." instance=ExtResource("4_player")]
+[node name="Player" parent="Objects" unique_id=1308629230 instance=ExtResource("4_player")]
 position = Vector2(0, 160)

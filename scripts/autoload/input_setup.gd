@@ -14,6 +14,7 @@ func _enter_tree() -> void:
 	_add_keys("dodge", [KEY_SPACE])
 	_add_mouse("dodge", MOUSE_BUTTON_RIGHT)
 	_add_mouse("shoot", MOUSE_BUTTON_LEFT)
+	_add_keys("interact", [KEY_E])
 	_add_keys("restart", [KEY_R])
 
 
