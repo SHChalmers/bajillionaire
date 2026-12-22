@@ -1,13 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c6segugbfxm7k"]
 
-[ext_resource type="Script" path="res://scenes/props/wall_block.gd" id="1_wall"]
+[ext_resource type="Script" uid="uid://cqyd0esk2g0uq" path="res://scenes/props/wall_block.gd" id="1_wall"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 resource_local_to_scene = true
-size = Vector2(80, 60)
+size = Vector2(90, 40)
 
-[node name="WallBlock" type="StaticBody2D"]
+[node name="WallBlock" type="StaticBody2D" unique_id=1400841002]
 script = ExtResource("1_wall")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=35780561]
 shape = SubResource("RectangleShape2D_wall")
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = -40.0
+offset_top = -94.0
+offset_right = 40.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.32, 0.34, 0.44, 1)

@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ship/ship.gd" id="ship"]
+[ext_resource type="Script" path="res://scenes/ship/helm.gd" id="helm"]
+[ext_resource type="PackedScene" uid="uid://c6segugbfxm7k" path="res://scenes/props/wall_block.tscn" id="wall"]
+
+[sub_resource type="RectangleShape2D" id="door"]
+size = Vector2(40, 120)
+
+[sub_resource type="RectangleShape2D" id="helm"]
+size = Vector2(50, 40)
+
+[node name="Ship" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("ship")
+
+[node name="Floor" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 40.0
+offset_top = -160.0
+offset_right = 500.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.2, 0.21, 0.26, 1)
+
+[node name="DoorFloor" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 0.0
+offset_top = -60.0
+offset_right = 40.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.2, 0.21, 0.26, 1)
+
+[node name="WallTop" parent="." instance=ExtResource("wall")]
+position = Vector2(270, -180)
+size = Vector2(540, 40)
+height = 64.0
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="WallBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(270, 180)
+size = Vector2(540, 40)
+height = 20.0
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(520, 0)
+size = Vector2(40, 320)
+height = 20.0
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="WallDoorTop" parent="." instance=ExtResource("wall")]
+position = Vector2(20, -110)
+size = Vector2(40, 100)
+height = 20.0
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="WallDoorBottom" parent="." instance=ExtResource("wall")]
+position = Vector2(20, 110)
+size = Vector2(40, 100)
+height = 20.0
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(20, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("door")
+
+[node name="Body" type="ColorRect" parent="Door"]
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.8, 0.3, 0.25, 1)
+
+[node name="Helm" type="StaticBody2D" parent="." groups=["interactable"]]
+position = Vector2(465, 0)
+script = ExtResource("helm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Helm"]
+shape = SubResource("helm")
+
+[node name="Body" type="ColorRect" parent="Helm"]
+offset_left = -25.0
+offset_top = -50.0
+offset_right = 25.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.3, 0.85, 0.8, 1)

@@ -1,108 +1,90 @@
-# Customizing the game
+# How the game fits together
 
-Everything in the test room is now placed in the Godot editor, not built in code.
-Open `scenes/test_room/test_room.tscn` to see and move it all.
-
-## How a level is organized
+Press F5 to run `scenes/world/world.tscn`. It holds the ship, the player and the
+HUD. The ship never moves: planets are loaded in around it when you land.
 
 ```
-TestRoom              floor (drawn from floor_rect) + HUD
-├── SafeZone          floor markings go here, directly under the room
-└── Objects           Y-sort ON: lower on screen = drawn in front
-	├── WallBack, WallLeft, Pillar1 ...   (wall_block.tscn)
-	├── Shop                              (shop.tscn)
-	├── Dummy1 ...                        (target_dummy.tscn)
-	└── Player                            (player.tscn)
+World
+├── Objects            Y-sort ON: lower on screen = drawn in front
+│   ├── Ship           walls, door, helm
+│   ├── Player
+│   ├── (pallets on board)
+│   └── (the planet you're on)
+└── HUD
 ```
 
-**Rule of thumb:** anything that stands up (walls, shops, crates, characters) goes
-under `Objects`. Anything flat on the floor (zones, rugs, markings) goes outside it.
+## Planets
 
-Every standing object has its **origin at its feet / footprint**. That's the point
-Y-sort uses, and the point collisions are built around.
+Each planet has two files:
 
-## Placing walls
+- `data/planets/<name>.tres`: name, color, **Map Position** and its **Economy**
+- `scenes/planets/<name>.tscn`: the place you walk around in
 
-1. In the FileSystem dock, drag `scenes/props/wall_block.tscn` onto the `Objects` node.
-2. Move it with the mouse.
-3. In the Inspector set **Size** (the footprint on the floor, which is what you collide
-   with) and **Height** (how tall it looks).
+**Distances:** travel time comes from Map Position. The closest two planets take 10
+seconds, the furthest two take 30, and everything else lands in between.
 
-The collision box follows **Size** automatically.
+See [Economy](#economy) for stock and prices.
 
-## Placing shops
+### Adding a planet
 
-1. Drag `scenes/props/shop.tscn` onto `Objects`.
-2. In the Inspector:
-   - **Shop Name**: the sign text and menu title.
-   - **Stock**: drag goods files from `data/goods/` into this list. Leave it
-     **empty** to sell every goods type.
-   - **Delivery Offset**: where bought pallets appear, relative to the counter.
-   - **Counter Size**: the counter's collision footprint.
+1. Duplicate a scene in `scenes/planets/` and change the layout.
+2. Duplicate a file in `data/planets/`, then set its name, position, economy
+   and **Scene**.
+3. Open `data/galaxy.tres` and add the new file to **Planets**.
 
-You can have as many shops as you like, each with a different stock.
+A planet scene needs:
 
-## Adding goods
+- `Dock`: a Marker2D where the ship's door goes. The ship extends to the right of it,
+  so leave a gap in the wall on its left, 60 pixels above and below it.
+- `Objects`: with **Y Sort Enabled**. Walls, shops and anything else that stands up
+  go in here.
+- **Y Sort Enabled** on the root node too.
 
-Each goods type is a small file in `data/goods/`:
+## Placing things
 
-- **Duplicate one**: right-click a `.tres` file, choose Duplicate, then edit it in
-  the Inspector.
-- **Or make a new one**: right-click the folder, then Create New → Resource → **Goods**.
+Drag these from `scenes/props/` onto a planet's `Objects` node:
 
-The fields are name, price, color, an optional **icon** (shown in the shop menu)
-and a description. Shops that sell "everything" pick new goods up automatically.
+- `wall_block.tscn`: set **Size** (what you bump into), **Height** and **Color**.
+- `shop.tscn`: set **Shop Name**. It trades whatever the planet has. Leave room for
+  the yellow pad.
+- `price_station.tscn`: shows every planet's prices.
 
-## Using your own sprites
+`safe_zone.tscn` (no shooting inside) goes on the planet's root node, not in `Objects`.
 
-Every object follows the same convention:
+## Economy
 
-> **Add a child node named `Sprite`** (a Sprite2D or AnimatedSprite2D). The colored
-> placeholder drawing turns off by itself.
+Prices come from stock. An empty planet pays 2x a goods' price, a half-full one 1x and
+a full one 0.5x. Every sale lowers the price there by about 7%, and every purchase
+raises it.
 
-Steps:
+Each planet file has two lists:
 
-1. Open the object's scene, for example `scenes/props/shop.tscn`.
-2. Add a child **Sprite2D**, rename it to `Sprite`, and drag your image into its
-   **Texture**.
-3. Line the art up so the object's **feet / base sits at the origin** (the
-   crosshair). Use the Sprite's **Offset** or **Position**. For a 64×96 character,
-   an offset of about `(0, -48)` puts the feet at the origin.
-4. Save. Every copy of that object in every level now uses your sprite.
+- **Start Stock**: pallets there when the match starts. 0 means none for sale, 20 is full.
+- **Net Per Minute**: pallets made (+) or used up (-) every minute. Production stops
+  when storage is full, and consumption stops when it's empty.
 
-What keeps drawing after you add a sprite:
+Each kind of goods should add up to 0 across all planets. Godot prints a warning at
+the start if one doesn't.
 
-| Object | Still drawn |
-|---|---|
-| Player | gun and shadow |
-| Target dummy | HP bar (the sprite flashes white when hit) |
-| Shop | delivery marking and speech text |
-| Pallet | the drag rope |
+Settings for the whole economy are at the top of `scenes/world/market.gd`: `STORAGE`
+(20), `PRICE_WHEN_EMPTY` (2.0) and `PRICE_WHEN_FULL` (0.5). A smaller storage makes
+prices move faster.
 
-For pixel art, set **Project Settings → Rendering → Textures → Default Texture
-Filter** to **Nearest**, so the art stays crisp.
+The price station shows production and consumption for balancing. To hide them, set
+`SHOW_NET_PER_MINUTE` to `false` in `scenes/props/price_station.gd`.
 
-## Walls and floors from a tileset (recommended for real levels)
+## Goods
 
-Wall blocks are great for testing. For real planets, paint walls and floors with
-tiles:
+Each kind is a file in `data/goods/` with a name, price and color. Files are listed in
+name order. To add one, duplicate a file, then add it to the two lists on each planet.
 
-1. Make a tileset image (for example 32×32 tiles: floor, wall top, wall front).
-2. Add a **TileMapLayer** named `Floor` directly under the room (above `Objects` in
-   the scene tree). Create a TileSet with your image and paint the floor.
-3. Add a second **TileMapLayer** named `Walls` **inside `Objects`**, and turn on its
-   **Y Sort Enabled**. In the TileSet, add a **physics layer** and draw collision on
-   the wall tiles, at the bottom part only (the footprint). Set each wall tile's
-   **Y Sort Origin** to its bottom.
-4. Paint walls. The player now walks behind and in front of them correctly.
+## Using your own art
 
-When you have a tileset, you can delete the floor drawing (`floor_rect`) and the
-wall blocks.
+Everything you see is a colored block called `Body`. To replace one, open the
+object's scene, delete `Body`, and add a **Sprite2D** also named `Body`. Line it up so
+the object's feet sit at the origin (0, 0).
 
-## Restyling the shop menu
-
-Open `scenes/ui/shop_menu.tscn`. The panel, title, money text and Close button are
-regular nodes you can restyle. Fonts, colors and sizes are under each node's
-**Theme Overrides**. For a look shared across the whole game, create a **Theme**
-resource and set it on the `Panel` node. Only the goods rows are built in code
-(`shop_menu.gd → _make_row`).
+- **Pallets** are tinted with their goods' color, so a light sprite works best.
+- **The gun** is the `Block` inside the player's `Gun` node.
+- **Walls** are the exception: they resize their block, so they need it to stay a
+  ColorRect. For drawn walls and floors, use a **TileMapLayer** inside `Objects`.

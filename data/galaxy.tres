@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Galaxy" format=3 uid="uid://c6kieusik4v8s"]
+
+[ext_resource type="Script" uid="uid://cwvl1qeayp7q0" path="res://scripts/data/galaxy.gd" id="galaxy"]
+[ext_resource type="Script" uid="uid://crgnjcfmpm07i" path="res://scripts/data/planet.gd" id="planet"]
+[ext_resource type="Resource" path="res://data/planets/planet_1.tres" id="planet_1"]
+[ext_resource type="Resource" path="res://data/planets/planet_2.tres" id="planet_2"]
+[ext_resource type="Resource" path="res://data/planets/planet_3.tres" id="planet_3"]
+[ext_resource type="Resource" path="res://data/planets/planet_4.tres" id="planet_4"]
+[ext_resource type="Resource" path="res://data/planets/planet_5.tres" id="planet_5"]
+
+[resource]
+script = ExtResource("galaxy")
+planets = Array[ExtResource("planet")]([ExtResource("planet_1"), ExtResource("planet_2"), ExtResource("planet_3"), ExtResource("planet_4"), ExtResource("planet_5")])

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Planet" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/planet.gd" id="planet"]
+[ext_resource type="Script" path="res://scripts/data/goods.gd" id="goods"]
+[ext_resource type="PackedScene" path="res://scenes/planets/planet_2.tscn" id="scene"]
+[ext_resource type="Resource" path="res://data/goods/01_glorp_gems.tres" id="01_glorp_gems"]
+[ext_resource type="Resource" path="res://data/goods/02_zaluables.tres" id="02_zaluables"]
+[ext_resource type="Resource" path="res://data/goods/03_gingots.tres" id="03_gingots"]
+[ext_resource type="Resource" path="res://data/goods/04_xens.tres" id="04_xens"]
+[ext_resource type="Resource" path="res://data/goods/05_ozemxic.tres" id="05_ozemxic"]
+[ext_resource type="Resource" path="res://data/goods/06_liquid_majool.tres" id="06_liquid_majool"]
+[ext_resource type="Resource" path="res://data/goods/07_virpzies.tres" id="07_virpzies"]
+[ext_resource type="Resource" path="res://data/goods/08_bloopite_shards.tres" id="08_bloopite_shards"]
+[ext_resource type="Resource" path="res://data/goods/09_fizzy_bubblech.tres" id="09_fizzy_bubblech"]
+[ext_resource type="Resource" path="res://data/goods/10_vorgon_slag.tres" id="10_vorgon_slag"]
+[ext_resource type="Resource" path="res://data/goods/11_goop.tres" id="11_goop"]
+
+[resource]
+script = ExtResource("planet")
+display_name = "Planet 2"
+color = Color(0.8, 0.4, 0.25, 1)
+map_position = Vector2(30, 15)
+scene = ExtResource("scene")
+start_stock = Dictionary[ExtResource("goods"), int]({
+ExtResource("01_glorp_gems"): 2,
+ExtResource("02_zaluables"): 10,
+ExtResource("03_gingots"): 16,
+ExtResource("04_xens"): 7,
+ExtResource("05_ozemxic"): 0,
+ExtResource("06_liquid_majool"): 0,
+ExtResource("07_virpzies"): 6,
+ExtResource("08_bloopite_shards"): 20,
+ExtResource("09_fizzy_bubblech"): 12,
+ExtResource("10_vorgon_slag"): 20,
+ExtResource("11_goop"): 0
+})
+net_per_minute = Dictionary[ExtResource("goods"), float]({
+ExtResource("01_glorp_gems"): -0.5,
+ExtResource("02_zaluables"): 0.5,
+ExtResource("03_gingots"): 1.0,
+ExtResource("04_xens"): 0.0,
+ExtResource("05_ozemxic"): -1.5,
+ExtResource("06_liquid_majool"): -0.5,
+ExtResource("07_virpzies"): 0.0,
+ExtResource("08_bloopite_shards"): 2.0,
+ExtResource("09_fizzy_bubblech"): 0.5,
+ExtResource("10_vorgon_slag"): 2.0,
+ExtResource("11_goop"): -2.0
+})

@@ -1,14 +1,25 @@
 [gd_scene format=3 uid="uid://bng3s7h7a7r4y"]
 
-[ext_resource type="Script" uid="uid://bwgp31vsajylo" path="res://scenes/test_room/test_room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/props/safe_zone.tscn" id="2_zone"]
 [ext_resource type="PackedScene" path="res://scenes/props/target_dummy.tscn" id="3_dummy"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/shop.tscn" id="5_shop"]
-[ext_resource type="PackedScene" path="res://scenes/props/wall_block.tscn" id="6_wall"]
+[ext_resource type="PackedScene" uid="uid://c6segugbfxm7k" path="res://scenes/props/wall_block.tscn" id="6_wall"]
+[ext_resource type="PackedScene" path="res://scenes/props/price_station.tscn" id="station"]
 
-[node name="TestRoom" type="Node2D" unique_id=1723226033]
-script = ExtResource("1_room")
+[node name="Planet1" type="Node2D" unique_id=1723226033]
+y_sort_enabled = true
+
+[node name="Floor" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -800.0
+offset_top = -500.0
+offset_right = 840.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.16, 1)
+
+[node name="Dock" type="Marker2D" parent="."]
+position = Vector2(840, 0)
 
 [node name="SafeZone" parent="." unique_id=932793386 instance=ExtResource("2_zone")]
 position = Vector2(-340, -361)
@@ -35,9 +46,15 @@ height = 20.0
 position = Vector2(-820, 0)
 size = Vector2(40, 1000)
 
-[node name="WallRight" parent="Objects" unique_id=918835610 instance=ExtResource("6_wall")]
-position = Vector2(820, 0)
-size = Vector2(40, 1000)
+[node name="WallRightTop" parent="Objects" instance=ExtResource("6_wall")]
+position = Vector2(820, -280)
+size = Vector2(40, 440)
+height = 20.0
+
+[node name="WallRightBottom" parent="Objects" instance=ExtResource("6_wall")]
+position = Vector2(820, 280)
+size = Vector2(40, 440)
+height = 20.0
 
 [node name="Pillar1" parent="Objects" unique_id=1467898534 instance=ExtResource("6_wall")]
 position = Vector2(220, -229)
@@ -60,7 +77,7 @@ height = 72.0
 
 [node name="Pillar5" parent="Objects" unique_id=2135375798 instance=ExtResource("6_wall")]
 position = Vector2(65, -40)
-size = Vector2(50, 40)
+size = Vector2(90, 40)
 height = 72.0
 
 [node name="Shop" parent="Objects" unique_id=7226708 instance=ExtResource("5_shop")]
@@ -75,5 +92,5 @@ position = Vector2(560, 60)
 [node name="Dummy3" parent="Objects" unique_id=1396292036 instance=ExtResource("3_dummy")]
 position = Vector2(-200, 330)
 
-[node name="Player" parent="Objects" unique_id=1308629230 instance=ExtResource("4_player")]
-position = Vector2(0, 160)
+[node name="PriceStation" parent="Objects" instance=ExtResource("station")]
+position = Vector2(20, 130)

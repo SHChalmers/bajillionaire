@@ -7,6 +7,7 @@ resource_local_to_scene = true
 size = Vector2(300, 220)
 
 [node name="SafeZone" type="Area2D"]
+z_index = -5
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -14,3 +15,11 @@ script = ExtResource("1_zone")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_zone")
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = -150.0
+offset_top = -110.0
+offset_right = 150.0
+offset_bottom = 110.0
+mouse_filter = 2
+color = Color(0.15, 0.3, 0.24, 1)

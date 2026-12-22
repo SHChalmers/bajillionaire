@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/world.gd" id="world"]
+[ext_resource type="Script" path="res://scenes/world/market.gd" id="market"]
+[ext_resource type="Resource" path="res://data/galaxy.tres" id="galaxy"]
+[ext_resource type="Resource" path="res://data/planets/planet_1.tres" id="planet_1"]
+[ext_resource type="PackedScene" path="res://scenes/ship/ship.tscn" id="ship"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("world")
+galaxy = ExtResource("galaxy")
+start_planet = ExtResource("planet_1")
+
+[node name="Market" type="Node" parent="."]
+script = ExtResource("market")
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Ship" parent="Objects" instance=ExtResource("ship")]
+
+[node name="Player" parent="Objects" instance=ExtResource("player")]
+position = Vector2(120, 0)
+
+[node name="HUD" parent="." node_paths=PackedStringArray("world", "player") instance=ExtResource("hud")]
+world = NodePath("..")
+player = NodePath("../Objects/Player")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Goods" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/goods.gd" id="goods"]
+
+[resource]
+script = ExtResource("goods")
+display_name = "Bloopite Shards"
+price = 450
+color = Color(0.25, 0.45, 0.9, 1)

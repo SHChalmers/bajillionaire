@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c6segugbfxm7k" path="res://scenes/props/wall_block.tscn" id="wall"]
+[ext_resource type="PackedScene" path="res://scenes/props/shop.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://scenes/props/safe_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://scenes/props/price_station.tscn" id="station"]
+
+[node name="Planet5" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Floor" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -700.0
+offset_top = -350.0
+offset_right = 740.0
+offset_bottom = 350.0
+mouse_filter = 2
+color = Color(0.19, 0.16, 0.08, 1)
+
+[node name="Dock" type="Marker2D" parent="."]
+position = Vector2(740, 0)
+
+[node name="SafeZone" parent="." instance=ExtResource("zone")]
+position = Vector2(-380, -20)
+size = Vector2(460, 340)
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="WallTop" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(0, -370)
+size = Vector2(1480, 40)
+height = 96.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="WallBottom" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(0, 370)
+size = Vector2(1480, 40)
+height = 20.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="WallLeft" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(-720, 0)
+size = Vector2(40, 700)
+height = 64.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="WallRightTop" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(720, -205)
+size = Vector2(40, 290)
+height = 20.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="WallRightBottom" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(720, 205)
+size = Vector2(40, 290)
+height = 20.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="Pillar1" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(-100, -120)
+size = Vector2(50, 50)
+height = 60.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="Pillar2" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(-100, 150)
+size = Vector2(50, 50)
+height = 60.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="Pillar3" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(200, -120)
+size = Vector2(50, 50)
+height = 60.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="Pillar4" parent="Objects" instance=ExtResource("wall")]
+position = Vector2(200, 150)
+size = Vector2(50, 50)
+height = 60.0
+color = Color(0.55, 0.45, 0.2, 1)
+
+[node name="Shop1" parent="Objects" instance=ExtResource("shop")]
+position = Vector2(-420, -60)
+
+[node name="PriceStation" parent="Objects" instance=ExtResource("station")]
+position = Vector2(50, 0)
