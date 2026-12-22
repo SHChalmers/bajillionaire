@@ -10,17 +10,18 @@ func get_prompt() -> String:
 
 
 func interact(player: Player) -> void:
-	Menu.open(player, "Helm", 4, _fill_menu)
+	Menu.open(player, "Helm", 5, _fill_menu)
 
 
 func _fill_menu(menu: Menu) -> void:
-	menu.info.text = "Docked at %s" % world.planet.display_name
+	menu.info.text = "Docked at %s, %d pallets on board" % [world.planet.display_name, world.count_pallets_aboard()]
 	for planet in world.galaxy.planets:
 		if planet != world.planet:
 			var seconds := world.galaxy.get_travel_time(world.planet, planet)
 			menu.add_block(planet.color)
 			menu.add_text(planet.display_name)
 			menu.add_text("%d s" % roundi(seconds))
+			menu.add_text(planet.services, Color(0.7, 0.7, 0.7))
 			menu.add_button("Travel", true, _travel.bind(planet, menu))
 
 

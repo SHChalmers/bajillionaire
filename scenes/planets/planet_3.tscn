@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/shop.tscn" id="shop"]
 [ext_resource type="PackedScene" path="res://scenes/props/safe_zone.tscn" id="zone"]
 [ext_resource type="PackedScene" path="res://scenes/props/price_station.tscn" id="station"]
+[ext_resource type="PackedScene" path="res://scenes/props/staff_office.tscn" id="staff_office"]
 
 [node name="Planet3" type="Node2D"]
 y_sort_enabled = true
@@ -92,3 +93,6 @@ position = Vector2(-380, 40)
 
 [node name="PriceStation" parent="Objects" instance=ExtResource("station")]
 position = Vector2(0, 0)
+
+[node name="StaffOffice" parent="Objects" instance=ExtResource("staff_office")]
+position = Vector2(120, -300)

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ship/helper.gd" id="script"]
+
+[node name="Helper" type="Node2D" groups=["interactable"]]
+script = ExtResource("script")
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = -13.0
+offset_top = -40.0
+offset_right = 13.0
+mouse_filter = 2
+color = Color(0.7, 0.5, 1, 1)

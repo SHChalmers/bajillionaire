@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("goods")
 display_name = "Virpzies"
-price = 650
+price = 330
 color = Color(1, 0.55, 0.2, 1)

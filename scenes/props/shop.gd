@@ -49,13 +49,14 @@ func _fill_menu(menu: Menu, player: Player) -> void:
 func _buy(goods: Goods, price: int, player: Player) -> String:
 	if market.get_stock(planet, goods) == 0 or market.get_price(planet, goods) != price:
 		return "The price just changed."
-	var slot := _get_free_slot()
+	var slot := get_free_slot()
 	if slot == Vector2.INF:
 		return "The pad is full. Move some pallets first."
 	player.money -= price
 	market.add_stock(planet, goods, -1)
 	var pallet := PALLET_SCENE.instantiate() as Pallet
 	pallet.goods = goods
+	pallet.needs_loading = true
 	add_sibling(pallet)
 	pallet.global_position = slot
 	return "Bought %s for $%d." % [goods.display_name, price]
@@ -74,21 +75,17 @@ func _sell(goods: Goods, value: int, player: Player) -> String:
 func _get_pallets_on_pad(goods: Goods) -> Array[Pallet]:
 	var pallets: Array[Pallet] = []
 	for pallet: Pallet in get_tree().get_nodes_in_group("pallet"):
-		if pallet.goods == goods and not pallet.holder and pad.get_global_rect().has_point(pallet.global_position):
+		if pallet.goods == goods and pallet.is_free() and pad.get_global_rect().has_point(pallet.global_position):
 			pallets.append(pallet)
 	return pallets
 
 
 ## A spot on the pad that no pallet overlaps, or Vector2.INF if there is none.
-func _get_free_slot() -> Vector2:
+func get_free_slot() -> Vector2:
 	var area := pad.get_global_rect()
-	var pallets := get_tree().get_nodes_in_group("pallet")
 	for y in PAD_SLOTS.y:
 		for x in PAD_SLOTS.x:
 			var slot := area.position + area.size * (Vector2(x, y) + Vector2(0.5, 0.5)) / Vector2(PAD_SLOTS)
-			var is_free := func(pallet: Pallet) -> bool:
-				var gap := (pallet.global_position - slot).abs()
-				return gap.x >= 44.0 or gap.y >= 30.0
-			if pallets.all(is_free):
+			if Pallet.is_spot_free(slot, get_tree()):
 				return slot
 	return Vector2.INF

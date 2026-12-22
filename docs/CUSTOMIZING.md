@@ -34,6 +34,7 @@ See [Economy](#economy) for stock and prices.
 
 A planet scene needs:
 
+- `Floor`: a ColorRect covering the ground. The helper only finds its way inside it.
 - `Dock`: a Marker2D where the ship's door goes. The ship extends to the right of it,
   so leave a gap in the wall on its left, 60 pixels above and below it.
 - `Objects`: with **Y Sort Enabled**. Walls, shops and anything else that stands up
@@ -53,9 +54,8 @@ Drag these from `scenes/props/` onto a planet's `Objects` node:
 
 ## Economy
 
-Prices come from stock. An empty planet pays 2x a goods' price, a half-full one 1x and
-a full one 0.5x. Every sale lowers the price there by about 7%, and every purchase
-raises it.
+Prices come from stock. An empty planet pays 1.35x a goods' price and a full one 0.7x.
+Every sale lowers the price there by about 3%, and every purchase raises it.
 
 Each planet file has two lists:
 
@@ -67,11 +67,34 @@ Each kind of goods should add up to 0 across all planets. Godot prints a warning
 the start if one doesn't.
 
 Settings for the whole economy are at the top of `scenes/world/market.gd`: `STORAGE`
-(20), `PRICE_WHEN_EMPTY` (2.0) and `PRICE_WHEN_FULL` (0.5). A smaller storage makes
-prices move faster.
+(20), `PRICE_WHEN_EMPTY` (1.35) and `PRICE_WHEN_FULL` (0.7). A smaller storage makes prices
+move faster.
+
+**Pacing:** the gap between those two prices decides how fast players get rich. A wider
+gap is faster. The current numbers aim for a helper or forklift after 2-3 rounds of
+selling and Glorp Gems after 10-15.
+
+**Good and bad planets:** a planet that mostly uses things up (Planet 3) pays well but
+has little worth buying. One that mostly makes things (Planet 2) is the opposite.
 
 The price station shows production and consumption for balancing. To hide them, set
 `SHOW_NET_PER_MINUTE` to `false` in `scenes/props/price_station.gd`.
+
+## Loan, helper and forklift
+
+| What | Where to change it |
+|---|---|
+| Starting money | **Money** on the Player |
+| Starting loan | **Owed** on the Player's `Loan` node |
+| Interest and loan limit | top of `scenes/player/loan.gd` |
+| Loan amounts to pick from | top of `scenes/props/loan_office.gd` |
+| Helper price / walking speed | `scenes/props/staff_office.gd` / **Speed** in `helper.tscn` |
+| Forklift price / speed / pallets | `scenes/props/mechanic.gd` / **Speed** in `forklift.tscn` / `CAPACITY` in `forklift.gd` |
+
+To put one of these shops on a planet, drag `loan_office.tscn`, `staff_office.tscn` or
+`mechanic.tscn` onto its `Objects` node. Then add it to **Services** in the planet's
+file, which is the text shown at the helm. The mechanic needs free space below it for
+the new forklift.
 
 ## Goods
 

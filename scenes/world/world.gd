@@ -10,6 +10,10 @@ var planet: Planet ## where the ship is docked (null while travelling)
 var destination: Planet ## where it is heading (null while docked)
 var travel_time_left := 0.0
 
+var helper: Helper ## null until you hire one
+var forklift: Forklift ## null until you buy one
+var paths: Pathfinder ## finds the way around walls (null until ready)
+
 var _landscapes: Dictionary[Planet, Node2D] = {}
 
 @onready var market: Market = $Market
@@ -39,10 +43,14 @@ func travel_to(target: Planet) -> void:
 	destination = target
 	ship.set_door_open(false)
 
-	# Pallets on board stay with the ship; the rest stay on the planet.
+	paths = null
+	if helper:
+		helper.go_aboard()
+
+	# Cargo on board stays with the ship; the rest stays on the planet.
 	var landscape := _landscapes[planet]
-	for pallet: Pallet in get_tree().get_nodes_in_group("pallet"):
-		pallet.reparent(objects if ship.is_aboard(pallet) else landscape.get_node("Objects"))
+	for node: Node2D in get_tree().get_nodes_in_group("cargo"):
+		node.reparent(objects if ship.is_aboard(node) else landscape.get_node("Objects"))
 	objects.remove_child(landscape)
 	planet = null
 
@@ -57,7 +65,22 @@ func _land_on(target: Planet) -> void:
 	objects.add_child(landscape)
 	get_tree().set_group("trade", "market", market)
 	get_tree().set_group("trade", "planet", planet)
+	get_tree().set_group("needs_world", "world", self)
 	ship.set_door_open(true)
+	for pallet: Pallet in get_tree().get_nodes_in_group("pallet"):
+		if ship.is_aboard(pallet):
+			pallet.needs_loading = false
+
+	# The new walls exist for the physics engine only after a moment.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if planet == target:
+		var area := (landscape.get_node("Floor") as Control).get_global_rect()
+		paths = Pathfinder.new(area.merge(ship.get_area()), get_world_2d().direct_space_state)
+
+
+func count_pallets_aboard() -> int:
+	return get_tree().get_nodes_in_group("pallet").filter(ship.is_aboard).size()
 
 
 func _exit_tree() -> void:

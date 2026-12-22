@@ -6,7 +6,7 @@
 resource_local_to_scene = true
 size = Vector2(44, 30)
 
-[node name="Pallet" type="CharacterBody2D" groups=["interactable", "pallet"]]
+[node name="Pallet" type="CharacterBody2D" groups=["cargo", "interactable", "pallet"]]
 collision_layer = 8
 collision_mask = 13
 motion_mode = 1

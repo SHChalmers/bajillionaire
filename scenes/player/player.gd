@@ -8,7 +8,7 @@ extends CharacterBody2D
 
 const BULLET_SCENE := preload("res://scenes/weapons/bullet.tscn")
 
-@export var money := 2000
+@export var money := 250
 
 @export_group("Movement")
 @export var max_speed := 285.0
@@ -44,6 +44,8 @@ var is_dodging := false
 var is_invulnerable := false
 ## The pallet being dragged (null = hands free).
 var dragging: Pallet = null
+## The forklift being driven (null = on foot).
+var driving: Forklift = null
 ## True while a menu is open: no moving, shooting or dodging.
 var input_locked := false
 
@@ -61,6 +63,8 @@ var _shake := 0.0
 @onready var camera: Camera2D = $Camera2D
 @onready var body: CanvasItem = $Body
 @onready var gun: Node2D = $Gun
+@onready var loan: Loan = $Loan
+@onready var _shape: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
@@ -81,6 +85,12 @@ func _physics_process(delta: float) -> void:
 		input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		if Input.is_action_just_pressed("interact") and not is_dodging and Engine.get_physics_frames() >= _interact_ignore_until:
 			_interact()
+
+	if driving:
+		driving.drive(input_dir, delta)
+		global_position = driving.global_position
+		_update_camera(delta, to_mouse)
+		return
 
 	# No dodging or shooting while dragging or in a menu.
 	var hands_free := not dragging and not input_locked
@@ -147,6 +157,9 @@ func _update_camera(delta: float, to_mouse: Vector2) -> void:
 #   interact(player) -> void
 
 func _interact() -> void:
+	if driving:
+		stop_driving()
+		return
 	if dragging:
 		release_drag()
 		return
@@ -172,6 +185,8 @@ func get_prompt() -> String:
 		return ""
 	if dragging:
 		return "Let go"
+	if driving:
+		return "Get out     Left click  Lift     Right click  Put down"
 	var target := _get_nearest_interactable()
 	return target.call("get_prompt") if target else ""
 
@@ -186,6 +201,24 @@ func release_drag() -> void:
 	remove_collision_exception_with(dragging)
 	dragging.holder = null
 	dragging = null
+
+
+func start_driving(forklift: Forklift) -> void:
+	driving = forklift
+	velocity = Vector2.ZERO
+	_shape.set_deferred("disabled", true)
+	body.hide()
+	gun.hide()
+
+
+func stop_driving() -> void:
+	var spot := driving.get_exit_spot(_shape.shape)
+	if spot == Vector2.INF:
+		return # boxed in on every side
+	driving = null
+	global_position = spot
+	_shape.set_deferred("disabled", false)
+	body.show()
 
 
 func lock_input() -> void:

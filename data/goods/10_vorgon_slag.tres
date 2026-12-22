@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("goods")
 display_name = "Vorgon Slag"
-price = 150
+price = 75
 color = Color(0.45, 0.42, 0.42, 1)

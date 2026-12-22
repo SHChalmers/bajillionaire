@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/shop.tscn" id="5_shop"]
 [ext_resource type="PackedScene" uid="uid://c6segugbfxm7k" path="res://scenes/props/wall_block.tscn" id="6_wall"]
 [ext_resource type="PackedScene" path="res://scenes/props/price_station.tscn" id="station"]
+[ext_resource type="PackedScene" path="res://scenes/props/loan_office.tscn" id="loan_office"]
+[ext_resource type="PackedScene" path="res://scenes/props/staff_office.tscn" id="staff_office"]
+[ext_resource type="PackedScene" path="res://scenes/props/mechanic.tscn" id="mechanic"]
 
 [node name="Planet1" type="Node2D" unique_id=1723226033]
 y_sort_enabled = true
@@ -94,3 +97,12 @@ position = Vector2(-200, 330)
 
 [node name="PriceStation" parent="Objects" instance=ExtResource("station")]
 position = Vector2(20, 130)
+
+[node name="LoanOffice" parent="Objects" instance=ExtResource("loan_office")]
+position = Vector2(-460, -400)
+
+[node name="StaffOffice" parent="Objects" instance=ExtResource("staff_office")]
+position = Vector2(-340, -400)
+
+[node name="Mechanic" parent="Objects" instance=ExtResource("mechanic")]
+position = Vector2(-210, -400)

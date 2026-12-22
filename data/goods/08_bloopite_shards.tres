@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("goods")
 display_name = "Bloopite Shards"
-price = 450
+price = 210
 color = Color(0.25, 0.45, 0.9, 1)

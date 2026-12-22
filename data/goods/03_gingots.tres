@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("goods")
 display_name = "Gingots"
-price = 2000
+price = 1600
 color = Color(1, 0.8, 0.2, 1)

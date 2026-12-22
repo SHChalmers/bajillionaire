@@ -21,29 +21,30 @@ display_name = "Planet 5"
 color = Color(0.95, 0.8, 0.3, 1)
 map_position = Vector2(110, 60)
 scene = ExtResource("scene")
+services = "Loans"
 start_stock = Dictionary[ExtResource("goods"), int]({
-ExtResource("01_glorp_gems"): 0,
-ExtResource("02_zaluables"): 15,
-ExtResource("03_gingots"): 4,
-ExtResource("04_xens"): 9,
-ExtResource("05_ozemxic"): 2,
-ExtResource("06_liquid_majool"): 17,
-ExtResource("07_virpzies"): 16,
-ExtResource("08_bloopite_shards"): 12,
-ExtResource("09_fizzy_bubblech"): 3,
-ExtResource("10_vorgon_slag"): 8,
-ExtResource("11_goop"): 4
+ExtResource("01_glorp_gems"): 14,
+ExtResource("02_zaluables"): 5,
+ExtResource("03_gingots"): 2,
+ExtResource("04_xens"): 1,
+ExtResource("05_ozemxic"): 9,
+ExtResource("06_liquid_majool"): 15,
+ExtResource("07_virpzies"): 6,
+ExtResource("08_bloopite_shards"): 10,
+ExtResource("09_fizzy_bubblech"): 8,
+ExtResource("10_vorgon_slag"): 4,
+ExtResource("11_goop"): 5
 })
 net_per_minute = Dictionary[ExtResource("goods"), float]({
-ExtResource("01_glorp_gems"): -1.0,
-ExtResource("02_zaluables"): 1.0,
-ExtResource("03_gingots"): -0.5,
-ExtResource("04_xens"): 0.0,
-ExtResource("05_ozemxic"): -0.5,
+ExtResource("01_glorp_gems"): 1.0,
+ExtResource("02_zaluables"): -0.5,
+ExtResource("03_gingots"): -1.0,
+ExtResource("04_xens"): -1.0,
+ExtResource("05_ozemxic"): 0.0,
 ExtResource("06_liquid_majool"): 1.0,
-ExtResource("07_virpzies"): 1.0,
-ExtResource("08_bloopite_shards"): 0.5,
-ExtResource("09_fizzy_bubblech"): -0.5,
-ExtResource("10_vorgon_slag"): 0.0,
+ExtResource("07_virpzies"): -0.5,
+ExtResource("08_bloopite_shards"): 0.0,
+ExtResource("09_fizzy_bubblech"): 0.0,
+ExtResource("10_vorgon_slag"): -1.0,
 ExtResource("11_goop"): -0.5
 })

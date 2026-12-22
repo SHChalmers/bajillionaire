@@ -7,6 +7,7 @@ extends Resource
 @export var color := Color.WHITE
 @export var map_position := Vector2.ZERO ## only used to work out distances
 @export var scene: PackedScene
+@export var services := "" ## shown at the helm, so you know where to go
 
 @export_group("Economy")
 ## Pallets in stock when the match starts. 0 (or not listed) = none for sale.

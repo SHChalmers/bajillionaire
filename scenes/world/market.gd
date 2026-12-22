@@ -12,8 +12,8 @@ const GOODS_FOLDER := "res://data/goods/"
 ## Pallets of each kind a planet has room for. It won't buy more than this.
 const STORAGE := 20
 ## Price at empty and full storage, as multiples of the goods' own price.
-const PRICE_WHEN_EMPTY := 2.0
-const PRICE_WHEN_FULL := 0.5
+const PRICE_WHEN_EMPTY := 1.35
+const PRICE_WHEN_FULL := 0.7
 
 var goods_list: Array[Goods] = []
 var planets: Array[Planet] = []
